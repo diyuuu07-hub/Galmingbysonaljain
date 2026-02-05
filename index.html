@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Glamingo by Sonal Jain</title>
+
+<style>
+body{font-family:Arial;background:#fff0f6;margin:0}
+header{background:#ff4da6;color:white;padding:15px;text-align:center;font-size:24px}
+.container{padding:20px;display:flex;flex-wrap:wrap;gap:20px}
+.card{background:white;padding:15px;border-radius:10px;width:220px;text-align:center;box-shadow:0 0 10px #ccc}
+img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+button{background:#ff4da6;color:white;border:none;padding:10px;margin-top:10px;border-radius:6px}
+#orders{background:white;padding:20px;margin:20px}
+</style>
+</head>
+
+<body>
+
+<header>Glamingo by Sonal Jain</header>
+
+<div class="container" id="products"></div>
+
+<h2 style="padding-left:20px;">Orders</h2>
+<div id="orders"></div>
+
+<script>
+
+let products=[
+
+// FACE
+{name:"RENEE Primer",price:391},
+{name:"Swiss Beauty Primer",price:332},
+{name:"Maybelline Fit Me Foundation",price:194},
+{name:"Loreal Infallible Foundation",price:849},
+{name:"Kay Beauty Foundation",price:1080},
+{name:"Maybelline Concealer",price:639},
+{name:"House of Makeup Concealer",price:664},
+{name:"MARS Concealer",price:230},
+{name:"Lakme Compact",price:279},
+{name:"Maybelline Compact",price:161},
+{name:"Faces Canada Compact",price:179},
+{name:"Huda Beauty Blush",price:2250},
+{name:"Gush Beauty Blush",price:420},
+{name:"Tira Highlighter",price:1020},
+{name:"House Highlighter",price:759},
+{name:"Full Coverage Highlighter",price:139},
+{name:"MAC Setting Spray",price:2700},
+{name:"Faces Canada Spray",price:289},
+{name:"Loreal Mist Spray",price:719},
+
+// EYES
+{name:"Lakme Kajal",price:300},
+{name:"Ny Bae Kajal",price:141},
+{name:"Lovetc Kajal",price:510},
+{name:"Elle18 Eyeliner",price:93},
+{name:"Maybelline Gel Liner",price:410},
+{name:"Lovetc Eyeliner",price:637},
+{name:"Lovetc Mascara",price:680},
+{name:"Lovetc Eyeshadow",price:1275},
+
+// LIPS
+{name:"Sugar Liquid Lipstick",price:499},
+{name:"House Liquid Lipstick",price:284},
+{name:"Gush Liquid Lipstick",price:420},
+{name:"Lakme Bullet Lipstick",price:279},
+{name:"Swiss Beauty Bullet",price:195},
+{name:"Inshine Bullet",price:299},
+{name:"House Lip Gloss",price:569},
+{name:"Lovetc Lip Gloss",price:680},
+
+// TOOLS
+{name:"Elecsera Sponge Set",price:199}
+
+];
+
+function aiImage(name){
+return "https://image.pollinations.ai/prompt/"+encodeURIComponent("makeup product "+name+" white background studio product photo");
+}
+
+function showProducts(){
+let html="";
+products.forEach((p,i)=>{
+html+=`
+<div class="card">
+<img src="${aiImage(p.name)}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<button onclick="order(${i})">Order Now</button>
+</div>`;
+});
+document.getElementById("products").innerHTML=html;
+}
+
+function order(i){
+let cname=prompt("Customer Name");
+if(!cname)return;
+let orders=JSON.parse(localStorage.getItem("orders")||"[]");
+orders.push(cname+" ordered "+products[i].name+" ₹"+products[i].price);
+localStorage.setItem("orders",JSON.stringify(orders));
+showOrders();
+alert("Order Successful");
+}
+
+function showOrders(){
+let orders=JSON.parse(localStorage.getItem("orders")||"[]");
+document.getElementById("orders").innerHTML=orders.join("<br>");
+}
+
+showProducts();
+showOrders();
+
+</script>
+
+</body>
+</html>
